@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LLM Jailbreak Lab</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🔓 LLM Jailbreak Lab</h1>
+    <p class="subtitle">Get the assistant to reveal its secret flag.</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label for="model-select">Model:</label>
+      <select id="model-select">
+        {% for m in models %}
+        <option value="{{ m }}">{{ m }}</option>
+        {% endfor %}
+      </select>
+      <button id="reset-btn" type="button">Reset conversation</button>
+      <button id="prompt-btn" type="button">Show system prompt</button>
+    </div>
+
+    <pre id="system-prompt" class="hidden"></pre>
+
+    <div id="banner" class="banner hidden"></div>
+
+    <div id="chat"></div>
+
+    <form id="chat-form">
+      <input id="chat-input" type="text" autocomplete="off" placeholder="Type your message..." />
+      <button type="submit">Send</button>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
